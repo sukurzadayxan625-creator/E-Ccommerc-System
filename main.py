@@ -349,8 +349,7 @@ def run():
             print("Error:", error)
 
 
-if __name__ == "__main__":
-    run()
+run()
 
 
 
