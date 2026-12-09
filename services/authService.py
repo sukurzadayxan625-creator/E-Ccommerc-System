@@ -1,20 +1,12 @@
 import secrets
 import string
 
-from exceptions.customExceptions import (
-    AuthenticationError,
-    DuplicateEmailError,
-)
+from exceptions.customExceptions import AuthenticationError, DuplicateEmailError
 from models.admin import Admin
 from models.cart import Cart
 from models.customer import Customer
-from utils.helpers import hashPassword, newId, nowUtc
-from utils.validation import (
-    validateConfirmPassword,
-    validateEmail,
-    validateName,
-    validatePassword,
-)
+from utils.helpers import hashPassword, newId, nowUtc, verifyPassword
+from utils.validation import validateConfirmPassword, validateEmail, validateName, validatePassword, validateId
 
 
 class AuthService:
@@ -23,130 +15,48 @@ class AuthService:
         self.cartsRepository = cartsRepository
 
     def ensureDefaultAdmin(self):
-        users = self.usersRepository.getAll()
-
-        if any(user.get("role") == "admin" for user in users):
+        if any(user.get("role") == "admin" for user in self.usersRepository.getAll()):
             return None
-
         alphabet = string.ascii_letters + string.digits
-        temporaryPassword = "".join(
-            secrets.choice(alphabet) for item in range(16)
-        )
-
-        admin = Admin(
-            newId(),
-            "Store",
-            "Admin",
-            "admin@example.com",
-            hashPassword(temporaryPassword),
-            nowUtc(),
-        )
-
+        password = "Adm" + "".join(secrets.choice(alphabet) for _ in range(15)) + "1"
+        admin = Admin(newId(), "Store", "Admin", "admin@example.com", hashPassword(password), nowUtc())
         self.usersRepository.add(admin.toDict())
+        return {"email": admin.email, "password": password}
 
-        return {
-            "email": admin.email,
-            "password": temporaryPassword,
-        }
-
-    def register(
-        self,
-        name,
-        surname,
-        email,
-        password,
-        confirmPassword,
-    ):
+    def register(self, name, surname, email, password, confirmPassword):
         name = validateName(name)
         surname = validateName(surname)
         email = validateEmail(email)
         password = validatePassword(password)
         validateConfirmPassword(password, confirmPassword)
-
-        users = self.usersRepository.getAll()
-        if any(user["email"].lower() == email for user in users):
-            raise DuplicateEmailError(
-                "An account with this email already exists."
-            )
-
-        customer = Customer(
-            newId(),
-            name,
-            surname,
-            email,
-            hashPassword(password),
-            nowUtc(),
-        )
-
+        if any(user.get("email", "").casefold() == email for user in self.usersRepository.getAll()):
+            raise DuplicateEmailError("An account with this email already exists")
+        customer = Customer(newId(), name, surname, email, hashPassword(password), nowUtc())
         userData = customer.toDict()
         userData.pop("cart", None)
-
         self.usersRepository.add(userData)
         self.cartsRepository.add(customer.cart.toDict())
-
         return customer
 
     def login(self, email, password):
         email = validateEmail(email)
-        users = self.usersRepository.getAll()
+        data = next((u for u in self.usersRepository.getAll() if u.get("email", "").casefold() == email), None)
+        if not data or data.get("isBlocked", False) or not verifyPassword(password, data.get("passwordHash", "")):
+            raise AuthenticationError("Email or password is incorrect, or the account is blocked")
+        if data.get("role") == "admin":
+            return Admin(data["id"], data["name"], data["surname"], data["email"], data["passwordHash"], data["createdAt"], data.get("isBlocked", False))
+        cartData = self.cartsRepository.getById(data["id"])
+        cart = Cart.fromDict(cartData) if cartData else Cart(data["id"])
+        return Customer(data["id"], data["name"], data["surname"], data["email"], data["passwordHash"], data["createdAt"], data.get("isBlocked", False), cart)
 
-        userData = next(
-            (
-                user
-                for user in users
-                if user["email"].lower() == email
-            ),
-            None,
-        )
+    def changePassword(self, userId, newPassword, confirmPassword):
+        userId = validateId(userId)
+        data = self.usersRepository.getById(userId)
+        if not data:
+            raise AuthenticationError("User was not found")
+        newPassword = validatePassword(newPassword)
+        validateConfirmPassword(newPassword, confirmPassword)
+        data["passwordHash"] = hashPassword(newPassword)
+        data["updatedAt"] = nowUtc()
+        return self.usersRepository.update(userId, data)
 
-        if not userData:
-            raise AuthenticationError(
-                "Email or password is incorrect."
-            )
-
-        if userData.get("isBlocked", False):
-            raise AuthenticationError("This account is blocked.")
-
-        if userData["role"] == "admin":
-            user = Admin(
-                userData["id"],
-                userData["name"],
-                userData["surname"],
-                userData["email"],
-                userData["passwordHash"],
-                userData["createdAt"],
-                userData.get("isBlocked", False),
-            )
-        else:
-            cartData = next(
-                (
-                    cart
-                    for cart in self.cartsRepository.getAll()
-                    if cart["customerId"] == userData["id"]
-                ),
-                None,
-            )
-
-            cart = (
-                Cart.fromDict(cartData)
-                if cartData
-                else Cart(userData["id"])
-            )
-
-            user = Customer(
-                userData["id"],
-                userData["name"],
-                userData["surname"],
-                userData["email"],
-                userData["passwordHash"],
-                userData["createdAt"],
-                userData.get("isBlocked", False),
-                cart,
-            )
-
-        if not user.verifyPassword(password):
-            raise AuthenticationError(
-                "Email or password is incorrect."
-            )
-
-        return user

@@ -1,0 +1,42 @@
+[
+    {
+        "id": "3f8a3f11-d7b9-4160-8e4b-9fe164c14239",
+        "name": "Electronics",
+        "description": "Electronics products",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "86a1decb-c35f-48f3-b55d-df3a7aa69aef",
+        "name": "Home",
+        "description": "Home products",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "abd4c989-17f1-4662-a565-419fd5b5f034",
+        "name": "Books",
+        "description": "Books products",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "c40378e1-8b97-438f-bdef-43158d5023b6",
+        "name": "Clothing",
+        "description": "Clothing products",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "1eb79b9c-c9c3-4f99-9c25-b71504b7962c",
+        "name": "Sports",
+        "description": "Sports products",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    }
+]

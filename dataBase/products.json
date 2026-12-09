@@ -1,0 +1,167 @@
+[
+    {
+        "id": "d315f450-b56f-43c6-a0a7-f5c4ec6d6cac",
+        "name": "Laptop",
+        "description": "Portable computer",
+        "price": 1500.0,
+        "stock": 8,
+        "categoryId": "3f8a3f11-d7b9-4160-8e4b-9fe164c14239",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "3b1d4d0e-386b-46da-b933-78d0dff3708c",
+        "name": "Phone",
+        "description": "Smartphone",
+        "price": 800.0,
+        "stock": 12,
+        "categoryId": "3f8a3f11-d7b9-4160-8e4b-9fe164c14239",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "7a20fc5c-abe9-4d06-bf05-fd8b36a2b4ec",
+        "name": "Headphones",
+        "description": "Over-ear headphones",
+        "price": 90.0,
+        "stock": 20,
+        "categoryId": "3f8a3f11-d7b9-4160-8e4b-9fe164c14239",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "88ebea02-d40d-4f1e-92bb-c6e97f67d562",
+        "name": "Keyboard",
+        "description": "Mechanical keyboard",
+        "price": 75.0,
+        "stock": 15,
+        "categoryId": "3f8a3f11-d7b9-4160-8e4b-9fe164c14239",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "a9f7417a-db3c-4486-9a4c-391324cd196e",
+        "name": "Monitor",
+        "description": "Full HD display",
+        "price": 220.0,
+        "stock": 10,
+        "categoryId": "3f8a3f11-d7b9-4160-8e4b-9fe164c14239",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "5812e387-baed-4748-9acf-24ef226b3438",
+        "name": "Desk Lamp",
+        "description": "LED desk lamp",
+        "price": 35.0,
+        "stock": 18,
+        "categoryId": "86a1decb-c35f-48f3-b55d-df3a7aa69aef",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "005522f4-ca4a-4438-9b76-de6415efd5ae",
+        "name": "Coffee Maker",
+        "description": "Home coffee maker",
+        "price": 120.0,
+        "stock": 7,
+        "categoryId": "86a1decb-c35f-48f3-b55d-df3a7aa69aef",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "e3900517-4e17-47d5-b819-d1ae4594fc45",
+        "name": "Water Bottle",
+        "description": "Reusable bottle",
+        "price": 18.0,
+        "stock": 30,
+        "categoryId": "86a1decb-c35f-48f3-b55d-df3a7aa69aef",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "bf720521-d985-4b07-abda-9ef09330558a",
+        "name": "Python Basics",
+        "description": "Programming book",
+        "price": 25.0,
+        "stock": 22,
+        "categoryId": "abd4c989-17f1-4662-a565-419fd5b5f034",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "760ab55f-8431-46f4-82cd-077eb12fdca3",
+        "name": "World History",
+        "description": "History book",
+        "price": 30.0,
+        "stock": 14,
+        "categoryId": "abd4c989-17f1-4662-a565-419fd5b5f034",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "932680b3-e481-40bb-8bf7-1607c1d4c5b8",
+        "name": "T-Shirt",
+        "description": "Cotton shirt",
+        "price": 20.0,
+        "stock": 40,
+        "categoryId": "c40378e1-8b97-438f-bdef-43158d5023b6",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "e27db720-5ca8-49ac-a33c-ffa400cef62b",
+        "name": "Jacket",
+        "description": "Light jacket",
+        "price": 85.0,
+        "stock": 11,
+        "categoryId": "c40378e1-8b97-438f-bdef-43158d5023b6",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "b4133477-51f5-4985-b92c-e508d8013e1f",
+        "name": "Running Shoes",
+        "description": "Sports shoes",
+        "price": 95.0,
+        "stock": 16,
+        "categoryId": "1eb79b9c-c9c3-4f99-9c25-b71504b7962c",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "dce264e5-1e0c-46d4-9a88-d9d83aaa93d8",
+        "name": "Yoga Mat",
+        "description": "Exercise mat",
+        "price": 28.0,
+        "stock": 25,
+        "categoryId": "1eb79b9c-c9c3-4f99-9c25-b71504b7962c",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    },
+    {
+        "id": "a9309e67-7a7e-430b-a9ec-0bd7720d69a2",
+        "name": "Football",
+        "description": "Size 5 football",
+        "price": 32.0,
+        "stock": 19,
+        "categoryId": "1eb79b9c-c9c3-4f99-9c25-b71504b7962c",
+        "isActive": true,
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "updatedAt": "2026-12-09T13:54:34+00:00"
+    }
+]

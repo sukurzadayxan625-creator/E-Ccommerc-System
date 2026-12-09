@@ -1,9 +1,6 @@
-from exceptions.customExceptions import (
-    AuthenticationError,
-    UserNotFoundError,
-)
+from exceptions.customExceptions import AuthenticationError, DuplicateEmailError, UserNotFoundError
 from utils.helpers import nowUtc
-from utils.validation import requireText, validateId
+from utils.validation import requireText, validateEmail, validateId
 
 
 class UserService:
@@ -11,49 +8,40 @@ class UserService:
         self.usersRepository = usersRepository
 
     def getUser(self, userId):
-        userId = validateId(userId)
-        return self.usersRepository.getById(userId)
+        user = self.usersRepository.getById(validateId(userId))
+        if not user:
+            raise UserNotFoundError("User was not found")
+        return user
 
     def getAllUsers(self, includeBlocked=True):
-        users = self.usersRepository.getAll()
+        values = self.usersRepository.getAll()
+        return values if includeBlocked else [u for u in values if not u.get("isBlocked", False)]
 
-        if includeBlocked:
-            return users
+    def getCustomers(self, includeBlocked=True):
+        return [u for u in self.getAllUsers(includeBlocked) if u.get("role") == "customer"]
 
-        return [user for user in users if not user.get("isBlocked", False)]
-
-    def updateProfile(self, userId, name=None, email=None):
-        userId = validateId(userId)
-        user = self.usersRepository.getById(userId)
-
+    def updateProfile(self, userId, name=None, surname=None, email=None):
+        user = self.getUser(userId)
         if name is not None:
-            user["name"] = requireText(name, "Name", 2, 80)
-
+            user["name"] = requireText(name, "Name", 1, 80)
+        if surname is not None:
+            user["surname"] = requireText(surname, "Surname", 1, 80)
         if email is not None:
-            email = requireText(email, "Email", 5, 120).lower()
-
-            for existingUser in self.usersRepository.getAll():
-                if (
-                    existingUser.get("id") != userId
-                    and existingUser.get("email", "").lower() == email
-                ):
-                    raise AuthenticationError("This email is already in use")
-
+            email = validateEmail(email)
+            for existing in self.usersRepository.getAll():
+                if existing["id"] != user["id"] and existing.get("email", "").casefold() == email:
+                    raise DuplicateEmailError("This email is already in use")
             user["email"] = email
-
         user["updatedAt"] = nowUtc()
-        return self.usersRepository.update(userId, user)
+        return self.usersRepository.update(user["id"], user)
 
-    def setBlocked(self, userId, isBlocked):
-        userId = validateId(userId)
-        user = self.usersRepository.getById(userId)
-
-        if user.get("role") == "admin":
-            raise AuthenticationError("An admin account cannot be blocked")
-
-        user["isBlocked"] = bool(isBlocked)
+    def setBlocked(self, userId, blocked):
+        user = self.getUser(userId)
+        if user.get("role") != "customer":
+            raise AuthenticationError("Only customer accounts can be blocked")
+        user["isBlocked"] = bool(blocked)
         user["updatedAt"] = nowUtc()
-        return self.usersRepository.update(userId, user)
+        return self.usersRepository.update(user["id"], user)
 
     def blockUser(self, userId):
         return self.setBlocked(userId, True)
@@ -62,10 +50,8 @@ class UserService:
         return self.setBlocked(userId, False)
 
     def deleteUser(self, userId):
-        userId = validateId(userId)
-        user = self.usersRepository.getById(userId)
-
+        user = self.getUser(userId)
         if user.get("role") == "admin":
             raise AuthenticationError("An admin account cannot be deleted")
+        return self.usersRepository.delete(user["id"])
 
-        return self.usersRepository.delete(userId)

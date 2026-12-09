@@ -1,9 +1,6 @@
-from exceptions.customExceptions import (
-    EmptyCartError,
-    ProductNotFoundError,
-    StockError,
-)
-from utils.helpers import nowUtc
+from exceptions.customExceptions import EmptyCartError, ProductNotFoundError, StockError
+from models.cart import Cart
+from models.product import Product
 from utils.validation import positiveInteger, validateId
 
 
@@ -14,113 +11,59 @@ class CartService:
 
     def getCart(self, customerId):
         customerId = validateId(customerId)
-        cart = self.cartsRepository.getById(customerId)
+        data = self.cartsRepository.getById(customerId)
+        if data is None:
+            data = {"customerId": customerId, "items": []}
+            self.cartsRepository.add(data)
+        return Cart.fromDict(data)
 
-        if "items" not in cart:
-            cart["items"] = []
-
-        return cart
+    def saveCart(self, cart):
+        return self.cartsRepository.update(cart.customerId, cart.toDict())
 
     def addItem(self, customerId, productId, quantity=1):
-        customerId = validateId(customerId)
-        productId = validateId(productId)
         quantity = positiveInteger(quantity, "Quantity")
-
-        product = self.productsRepository.getById(productId)
-
-        if not product.get("isActive", True):
-            raise ProductNotFoundError("Product was not found")
-
-        if product.get("stock", 0) < quantity:
-            raise StockError("Not enough product stock")
-
         cart = self.getCart(customerId)
-        found = False
-
-        for item in cart["items"]:
-            if item["productId"] == productId:
-                newQuantity = item["quantity"] + quantity
-
-                if newQuantity > product.get("stock", 0):
-                    raise StockError("Not enough product stock")
-
-                item["quantity"] = newQuantity
-                item["price"] = product["price"]
-                found = True
-                break
-
-        if not found:
-            cart["items"].append({
-                "productId": productId,
-                "name": product["name"],
-                "price": product["price"],
-                "quantity": quantity,
-            })
-
-        cart["updatedAt"] = nowUtc()
-        return self.cartsRepository.update(customerId, cart)
+        data = self.productsRepository.getById(validateId(productId))
+        if not data or not data.get("isActive", True):
+            raise ProductNotFoundError("Product was not found")
+        cart.addItem(Product.fromDict(data), quantity)
+        return self.saveCart(cart)
 
     def updateItemQuantity(self, customerId, productId, quantity):
-        customerId = validateId(customerId)
-        productId = validateId(productId)
-        quantity = positiveInteger(quantity, "Quantity")
-
         cart = self.getCart(customerId)
-        product = self.productsRepository.getById(productId)
-
-        for item in cart["items"]:
-            if item["productId"] == productId:
-                if quantity > product.get("stock", 0):
-                    raise StockError("Not enough product stock")
-
-                item["quantity"] = quantity
-                item["price"] = product["price"]
-                cart["updatedAt"] = nowUtc()
-                return self.cartsRepository.update(customerId, cart)
-
-        raise ProductNotFoundError("Product is not in the cart")
+        data = self.productsRepository.getById(validateId(productId))
+        if not data or not data.get("isActive", True):
+            raise ProductNotFoundError("Product was not found")
+        if not any(item.productId == productId for item in cart.items):
+            raise ProductNotFoundError("Product is not in the cart")
+        if int(quantity) == 0:
+            cart.removeItem(productId)
+        else:
+            cart.updateQuantity(productId, positiveInteger(quantity, "Quantity"), data["stock"])
+        return self.saveCart(cart)
 
     def removeItem(self, customerId, productId):
-        customerId = validateId(customerId)
-        productId = validateId(productId)
         cart = self.getCart(customerId)
-        originalCount = len(cart["items"])
-
-        cart["items"] = [
-            item for item in cart["items"]
-            if item["productId"] != productId
-        ]
-
-        if len(cart["items"]) == originalCount:
-            raise ProductNotFoundError("Product is not in the cart")
-
-        cart["updatedAt"] = nowUtc()
-        return self.cartsRepository.update(customerId, cart)
+        cart.removeItem(validateId(productId))
+        return self.saveCart(cart)
 
     def clearCart(self, customerId):
-        customerId = validateId(customerId)
         cart = self.getCart(customerId)
-        cart["items"] = []
-        cart["updatedAt"] = nowUtc()
-        return self.cartsRepository.update(customerId, cart)
+        cart.clear()
+        return self.saveCart(cart)
 
     def getCartTotal(self, customerId):
-        cart = self.getCart(customerId)
-        return sum(item["price"] * item["quantity"] for item in cart["items"])
+        return self.getCart(customerId).total
 
     def validateCartForCheckout(self, customerId):
         cart = self.getCart(customerId)
-
-        if not cart["items"]:
+        if not cart.items:
             raise EmptyCartError("The cart is empty")
-
-        for item in cart["items"]:
-            product = self.productsRepository.getById(item["productId"])
-
-            if not product.get("isActive", True):
+        for item in cart.items:
+            product = self.productsRepository.getById(item.productId)
+            if not product or not product.get("isActive", True):
                 raise ProductNotFoundError("A cart product is no longer available")
-
-            if item["quantity"] > product.get("stock", 0):
+            if item.quantity > product.get("stock", 0):
                 raise StockError("Not enough product stock")
-
         return cart
+

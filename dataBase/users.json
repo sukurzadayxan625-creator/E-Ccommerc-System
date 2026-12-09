@@ -1,0 +1,12 @@
+[
+    {
+        "id": "a6a3282e-9922-47fd-8fd8-42a9cb13f6cc",
+        "name": "Store",
+        "surname": "Admin",
+        "email": "admin@example.com",
+        "role": "admin",
+        "createdAt": "2026-12-09T13:54:34+00:00",
+        "isBlocked": false,
+        "passwordHash": "pbkdf2Sha256$fc8c668307ae5cb91016a995e3d25e9a$dec6462ccb72db40b27bd56377b8876df5bbde5c4630296f45ab0518614d925e"
+    }
+]
