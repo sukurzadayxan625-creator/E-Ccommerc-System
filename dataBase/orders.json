@@ -1,0 +1,38 @@
+[
+    {
+        "id": "581b6c0f-1f41-468f-b54b-2a49921647c5",
+        "customerId": "d25ee2d8-ac57-455e-a1cb-a048f419ec4f",
+        "items": [
+            {
+                "productId": "bf720521-d985-4b07-abda-9ef09330558a",
+                "productName": "Python Basics",
+                "unitPrice": 25.0,
+                "quantity": 1,
+                "subtotal": 25.0
+            }
+        ],
+        "totalPrice": 25.0,
+        "orderDate": "2026-12-10T09:43:28+00:00",
+        "status": "Cancelled",
+        "shippingAddress": "Baku, Nizami Street 10, apartment 5",
+        "updatedAt": "2026-12-10T09:46:06+00:00"
+    },
+    {
+        "id": "6e612746-a8c3-43ae-baba-1eae8cf16918",
+        "customerId": "d25ee2d8-ac57-455e-a1cb-a048f419ec4f",
+        "items": [
+            {
+                "productId": "dce264e5-1e0c-46d4-9a88-d9d83aaa93d8",
+                "productName": "Yoga Mat",
+                "unitPrice": 28.0,
+                "quantity": 1,
+                "subtotal": 28.0
+            }
+        ],
+        "totalPrice": 28.0,
+        "orderDate": "2026-12-10T09:47:52+00:00",
+        "status": "Delivered",
+        "shippingAddress": "Baku, 4 cu mkr",
+        "updatedAt": "2026-12-10T09:50:02+00:00"
+    }
+]

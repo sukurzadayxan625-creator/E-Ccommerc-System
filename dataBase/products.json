@@ -96,7 +96,7 @@
         "categoryId": "abd4c989-17f1-4662-a565-419fd5b5f034",
         "isActive": true,
         "createdAt": "2026-12-09T13:54:34+00:00",
-        "updatedAt": "2026-12-09T13:54:34+00:00"
+        "updatedAt": "2026-12-10T09:46:06+00:00"
     },
     {
         "id": "760ab55f-8431-46f4-82cd-077eb12fdca3",
@@ -147,11 +147,11 @@
         "name": "Yoga Mat",
         "description": "Exercise mat",
         "price": 28.0,
-        "stock": 25,
+        "stock": 24,
         "categoryId": "1eb79b9c-c9c3-4f99-9c25-b71504b7962c",
         "isActive": true,
         "createdAt": "2026-12-09T13:54:34+00:00",
-        "updatedAt": "2026-12-09T13:54:34+00:00"
+        "updatedAt": "2026-12-10T09:47:52+00:00"
     },
     {
         "id": "a9309e67-7a7e-430b-a9ec-0bd7720d69a2",

@@ -7,6 +7,27 @@
         "role": "admin",
         "createdAt": "2026-12-09T13:54:34+00:00",
         "isBlocked": false,
-        "passwordHash": "pbkdf2Sha256$fc8c668307ae5cb91016a995e3d25e9a$dec6462ccb72db40b27bd56377b8876df5bbde5c4630296f45ab0518614d925e"
+        "passwordHash": "pbkdf2Sha256$e3f628c570609e760adef4fe3659e943$8a88dba51cb283288ae5f7579f074fd079ac2a7899170f0adce005c83403489e"
+    },
+    {
+        "id": "999f978c-118f-41ce-bbd0-5623103586f3",
+        "name": "AYxan",
+        "surname": "Sukhurzade",
+        "email": "ayxansukurzade2@gmail.com",
+        "role": "customer",
+        "createdAt": "2026-12-09T14:04:37+00:00",
+        "isBlocked": true,
+        "passwordHash": "pbkdf2Sha256$61ad2fc272a8760064d11501edb053c3$109373f8775232031c181c0805722f35f186a56a4cd01eac43602c3fe9c8fa23",
+        "updatedAt": "2026-12-10T10:44:41+00:00"
+    },
+    {
+        "id": "d25ee2d8-ac57-455e-a1cb-a048f419ec4f",
+        "name": "aykhan",
+        "surname": "sukhurzade",
+        "email": "ayxan@gmail.com",
+        "role": "customer",
+        "createdAt": "2026-12-10T09:26:58+00:00",
+        "isBlocked": false,
+        "passwordHash": "pbkdf2Sha256$9faa7f35ad5b53f08ae4e4f5a445fd9e$39fe358df256287c8cc827cec62f916294473568d5dc4c8bd8a7a32763711853"
     }
 ]
